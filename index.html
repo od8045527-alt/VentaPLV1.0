@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SilverStore PRO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#f4f7fb;
+--card:#ffffff;
+--primary:#111827;
+--secondary:#6b7280;
+--success:#10b981;
+--danger:#ef4444;
+--warning:#f59e0b;
+--border:#e5e7eb;
+--radius:24px;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+background:var(--bg);
+color:var(--primary);
+padding-bottom:120px;
+}
+
+/* LOGIN */
+
+#auth-screen{
+position:fixed;
+inset:0;
+background:#111827;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99999;
+padding:20px;
+}
+
+.auth-card{
+width:100%;
+max-width:420px;
+background:white;
+padding:30px;
+border-radius:30px;
+}
+
+.auth-title{
+font-size:2rem;
+font-weight:700;
+margin-bottom:8px;
+}
+
+.auth-sub{
+color:#6b7280;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:15px;
+border:none;
+outline:none;
+background:#f3f4f6;
+border-radius:16px;
+margin-top:12px;
+font-size:1rem;
+}
+
+button{
+border:none;
+cursor:pointer;
+}
+
+.btn{
+width:100%;
+padding:15px;
+border-radius:16px;
+font-weight:700;
+margin-top:15px;
+font-size:.95rem;
+}
+
+.btn-primary{
+background:#111827;
+color:white;
+}
+
+.btn-whatsapp{
+background:#25D366;
+color:white;
+}
+
+.small-btn{
+background:none;
+margin-top:12px;
+color:#6b7280;
+font-size:.85rem;
+}
+
+/* HEADER */
+
+.header{
+background:linear-gradient(135deg,#111827,#1f2937);
+color:white;
+padding:30px 22px;
+border-bottom-left-radius:30px;
+border-bottom-right-radius:30px;
+}
+
+.header-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:1.6rem;
+font-weight:700;
+}
+
+.low-badge{
+background:rgba(255,255,255,.1);
+padding:8px 14px;
+border-radius:999px;
+font-size:.72rem;
+}
+
+.header-stats{
+margin-top:25px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.hero-stat{
+background:rgba(255,255,255,.08);
+padding:18px;
+border-radius:20px;
+}
+
+.hero-stat small{
+font-size:.7rem;
+opacity:.7;
+}
+
+.hero-stat div{
+font-size:1.5rem;
+font-weight:700;
+margin-top:8px;
+}
+
+/* TABS */
+
+.tab{
+display:none;
+padding:22px;
+}
+
+.tab.active{
+display:block;
+}
+
+/* CARDS */
+
+.card{
+background:white;
+padding:20px;
+border-radius:24px;
+margin-bottom:18px;
+box-shadow:0 5px 20px rgba(0,0,0,.04);
+}
+
+.product{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 0;
+border-bottom:1px solid #f1f5f9;
+}
+
+.product:last-child{
+border:none;
+}
+
+.product-name{
+font-weight:700;
+}
+
+.product-meta{
+font-size:.82rem;
+color:#6b7280;
+margin-top:5px;
+}
+
+.stock-badge{
+display:inline-block;
+margin-top:10px;
+padding:5px 10px;
+border-radius:999px;
+font-size:.7rem;
+font-weight:700;
+}
+
+.stock-ok{
+background:#ecfdf5;
+color:#10b981;
+}
+
+.stock-low{
+background:#fff7ed;
+color:#f59e0b;
+}
+
+.stock-out{
+background:#fef2f2;
+color:#ef4444;
+}
+
+.btn-sale{
+background:#ecfdf5;
+color:#10b981;
+padding:12px 16px;
+border-radius:14px;
+font-size:.8rem;
+font-weight:700;
+}
+
+.btn-delete{
+background:#fef2f2;
+color:#ef4444;
+padding:12px;
+border-radius:14px;
+width:100%;
+margin-top:10px;
+font-weight:700;
+}
+
+/* ADMIN */
+
+.admin-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-bottom:20px;
+}
+
+.admin-box{
+padding:20px;
+border-radius:24px;
+color:white;
+}
+
+.admin-dark{
+background:linear-gradient(135deg,#111827,#374151);
+}
+
+.admin-green{
+background:linear-gradient(135deg,#059669,#10b981);
+}
+
+.admin-box h2{
+margin-top:10px;
+}
+
+/* NAV */
+
+.nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:white;
+border-top:1px solid #e5e7eb;
+display:flex;
+justify-content:space-around;
+padding:14px 0;
+z-index:999;
+}
+
+.nav-btn{
+background:none;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:4px;
+font-size:.75rem;
+font-weight:700;
+color:#9ca3af;
+}
+
+.nav-btn.active{
+color:#111827;
+}
+
+/* TICKET */
+
+#ticket-modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.65);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:99999;
+overflow:auto;
+}
+
+.ticket-box{
+background:white;
+width:100%;
+max-width:560px;
+padding:25px;
+border-radius:30px;
+}
+
+.ticket-item{
+background:#f9fafb;
+padding:18px;
+border-radius:22px;
+margin-bottom:14px;
+border:1px solid #eef2f7;
+}
+
+.ticket-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.ticket-name{
+font-weight:700;
+font-size:1rem;
+}
+
+.ticket-price{
+font-size:.82rem;
+color:#6b7280;
+margin-top:4px;
+}
+
+.ticket-actions{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:15px;
+}
+
+.qty-btn{
+width:42px;
+height:42px;
+border-radius:12px;
+font-weight:700;
+font-size:1rem;
+background:#111827;
+color:white;
+}
+
+.qty-number{
+min-width:35px;
+text-align:center;
+font-weight:700;
+}
+
+.remove-btn{
+background:#fef2f2;
+color:#ef4444;
+padding:10px 14px;
+border-radius:12px;
+font-weight:700;
+font-size:.8rem;
+margin-left:auto;
+}
+
+.ticket-total-box{
+background:#f9fafb;
+padding:20px;
+border-radius:22px;
+margin-top:20px;
+}
+
+.sale-card{
+background:#f9fafb;
+padding:18px;
+border-radius:22px;
+margin-bottom:14px;
+border:1px solid #eef2f7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="auth-screen">
+
+<div class="auth-card">
+
+<div class="auth-title">
+SilverStore PRO
+</div>
+
+<div class="auth-sub" id="auth-subtitle">
+Configura el sistema
+</div>
+
+<div id="register-section">
+
+<input type="password" id="register-password" placeholder="Crear contraseña">
+
+<input type="number" id="register-phone" placeholder="Número WhatsApp">
+
+<button class="btn btn-primary" onclick="registerSystem()">
+Registrar Sistema
+</button>
+
+</div>
+
+<div id="login-section" style="display:none;">
+
+<input type="password" id="login-password" placeholder="Contraseña">
+
+<button class="btn btn-primary" onclick="loginSystem()">
+Entrar
+</button>
+
+<button class="small-btn" onclick="recoverPassword()">
+¿Olvidaste la contraseña?
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div class="header-top">
+
+<div class="logo" id="store-name">
+SilverStore PRO
+</div>
+
+<div class="low-badge" id="low-stock">
+Inventario estable
+</div>
+
+</div>
+
+<div class="header-stats">
+
+<div class="hero-stat">
+<small>Ingresos</small>
+<div id="stat-income">$0</div>
+</div>
+
+<div class="hero-stat">
+<small>Ventas</small>
+<div id="stat-sales">0</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- MODAL -->
+
+<div id="ticket-modal">
+
+<div class="ticket-box">
+
+<h2 style="margin-bottom:20px;">
+Confirmar Venta
+</h2>
+
+<div id="ticket-products"></div>
+
+<div class="ticket-total-box">
+
+<div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+<span>Total:</span>
+<b id="ticket-total">$0</b>
+</div>
+
+<div style="display:flex;justify-content:space-between;">
+<span>Cambio:</span>
+<b id="ticket-change">$0</b>
+</div>
+
+</div>
+
+<input
+type="number"
+id="ticket-payment"
+placeholder="Cantidad recibida"
+oninput="calculateChange()"
+>
+
+<input
+type="number"
+id="ticket-whatsapp"
+placeholder="Número WhatsApp cliente"
+>
+
+<button class="btn btn-primary" onclick="confirmSale()">
+Confirmar Venta
+</button>
+
+<button class="btn btn-whatsapp" onclick="sendTicketWhatsApp()">
+Enviar Ticket WhatsApp
+</button>
+
+<button class="small-btn" onclick="closeTicketModal()">
+Cancelar
+</button>
+
+</div>
+
+</div>
+
+<!-- HOME -->
+
+<section class="tab active" id="home">
+
+<div class="card">
+
+<h3 style="margin-bottom:15px;">
+Catálogo Disponible
+</h3>
+
+<div id="catalog"></div>
+
+<div id="cart-preview" style="margin-top:20px;"></div>
+
+<button
+class="btn btn-primary"
+onclick="openTicket()"
+>
+Confirmar Venta
+</button>
+
+</div>
+
+</section>
+
+<!-- STOCK -->
+
+<section class="tab" id="stock">
+
+<div class="card">
+
+<h3 style="margin-bottom:15px;">
+Agregar Producto
+</h3>
+
+<input type="text" id="p-name" placeholder="Nombre producto">
+
+<input type="number" id="p-price" placeholder="Precio">
+
+<input type="number" id="p-stock" placeholder="Stock">
+
+<button class="btn btn-primary" onclick="addProduct()">
+Guardar Producto
+</button>
+
+</div>
+
+</section>
+
+<!-- ADMIN -->
+
+<section class="tab" id="admin">
+
+<div class="admin-grid">
+
+<div class="admin-box admin-dark">
+<small>Ganancias</small>
+<h2 id="total-income">$0</h2>
+</div>
+
+<div class="admin-box admin-green">
+<small>Productos</small>
+<h2 id="total-products">0</h2>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3 style="margin-bottom:15px;">
+Nombre del Negocio
+</h3>
+
+<input type="text" id="business-name-input" placeholder="Nombre negocio">
+
+<button class="btn btn-primary" onclick="changeBusinessName()">
+Cambiar Nombre
+</button>
+
+</div>
+
+<div class="card">
+
+<h3 style="margin-bottom:15px;">
+Enviar Catálogo WhatsApp
+</h3>
+
+<input type="number" id="whatsapp-number" placeholder="5215512345678">
+
+<button class="btn btn-whatsapp" onclick="shareWhatsApp()">
+Enviar Catálogo
+</button>
+
+</div>
+
+<div class="card">
+
+<h3 style="margin-bottom:15px;">
+Inventario
+</h3>
+
+<div id="admin-list"></div>
+
+</div>
+
+<div class="card">
+
+<h3 style="margin-bottom:15px;">
+Historial Ventas
+</h3>
+
+<div id="sales-list"></div>
+
+</div>
+
+</section>
+
+<!-- NAV -->
+
+<nav class="nav">
+
+<button class="nav-btn active" onclick="switchTab('home', this)">
+Ventas
+</button>
+
+<button class="nav-btn" onclick="switchTab('stock', this)">
+Stock
+</button>
+
+<button class="nav-btn" onclick="switchTab('admin', this)">
+Admin
+</button>
+
+</nav>
+
+<script>
+
+let inventory =
+JSON.parse(localStorage.getItem('silver_inventory')) || [];
+
+let sales =
+JSON.parse(localStorage.getItem('silver_sales')) || [];
+
+let businessName =
+localStorage.getItem('business_name') || 'SilverStore PRO';
+
+let cart = [];
+
+const savedPassword =
+localStorage.getItem('system_password');
+
+const savedPhone =
+localStorage.getItem('system_phone');
+
+if(savedPassword && savedPhone){
+
+document.getElementById('register-section').style.display='none';
+
+document.getElementById('login-section').style.display='block';
+
+document.getElementById('auth-subtitle').innerText='Ingresa tu contraseña';
+
+}
+
+function registerSystem(){
+
+const password =
+document.getElementById('register-password').value.trim();
+
+const phone =
+document.getElementById('register-phone').value.trim();
+
+if(!password || !phone){
+
+alert('Completa todos los campos');
+
+return;
+
+}
+
+localStorage.setItem('system_password', password);
+
+localStorage.setItem('system_phone', phone);
+
+alert('Sistema registrado');
+
+location.reload();
+
+}
+
+function loginSystem(){
+
+const password =
+document.getElementById('login-password').value.trim();
+
+if(password === savedPassword){
+
+document.getElementById('auth-screen').style.display='none';
+
+}else{
+
+alert('Contraseña incorrecta');
+
+}
+
+}
+
+function recoverPassword(){
+
+const registeredPhone =
+localStorage.getItem('system_phone');
+
+const password =
+localStorage.getItem('system_password');
+
+const enteredPhone =
+prompt('Ingresa el número registrado');
+
+if(enteredPhone !== registeredPhone){
+
+alert('Número incorrecto');
+
+return;
+
+}
+
+const message =
+`🔐 Tu contraseña de ${businessName} es: ${password}`;
+
+window.open(
+`https://wa.me/${registeredPhone}?text=${encodeURIComponent(message)}`,
+'_blank'
+);
+
+}
+
+function switchTab(id, btn){
+
+document.querySelectorAll('.tab').forEach(tab=>{
+tab.classList.remove('active');
+});
+
+document.querySelectorAll('.nav-btn').forEach(button=>{
+button.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+btn.classList.add('active');
+
+render();
+
+}
+
+function changeBusinessName(){
+
+const newName =
+document.getElementById('business-name-input').value.trim();
+
+if(!newName){
+
+alert('Ingresa un nombre');
+
+return;
+
+}
+
+businessName = newName;
+
+localStorage.setItem('business_name', businessName);
+
+render();
+
+}
+
+function addProduct(){
+
+const name =
+document.getElementById('p-name').value.trim();
+
+const price =
+parseFloat(document.getElementById('p-price').value);
+
+const stock =
+parseInt(document.getElementById('p-stock').value);
+
+if(!name || !price || !stock){
+
+alert('Completa todos los campos');
+
+return;
+
+}
+
+inventory.push({
+name,
+price,
+stock
+});
+
+document.getElementById('p-name').value='';
+
+document.getElementById('p-price').value='';
+
+document.getElementById('p-stock').value='';
+
+render();
+
+}
+
+function addToCart(index){
+
+const product = inventory[index];
+
+if(product.stock <= 0){
+
+alert('Sin stock');
+
+return;
+
+}
+
+const existing =
+cart.find(item => item.index === index);
+
+if(existing){
+
+if(existing.quantity >= product.stock){
+
+alert('Stock insuficiente');
+
+return;
+
+}
+
+existing.quantity += 1;
+
+}else{
+
+cart.push({
+index:index,
+name:product.name,
+price:product.price,
+quantity:1
+});
+
+}
+
+renderCartPreview();
+
+}
+
+function renderCartPreview(){
+
+const preview =
+document.getElementById('cart-preview');
+
+if(cart.length <= 0){
+
+preview.innerHTML = `
+<div style="
+background:white;
+padding:20px;
+border-radius:24px;
+text-align:center;
+color:#6b7280;
+font-weight:700;
+border:2px dashed #e5e7eb;
+">
+No hay productos agregados
+</div>
+`;
+
+return;
+
+}
+
+let total = 0;
+
+let html = `
+<div style="
+background:#f9fafb;
+padding:20px;
+border-radius:24px;
+">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:18px;
+">
+
+<div style="
+font-weight:700;
+font-size:1rem;
+">
+Productos Seleccionados
+</div>
+
+<div style="
+background:#111827;
+color:white;
+padding:8px 14px;
+border-radius:999px;
+font-size:.8rem;
+font-weight:700;
+">
+${cart.length} Productos
+</div>
+
+</div>
+`;
+
+cart.forEach((item,index)=>{
+
+const subtotal = item.quantity * item.price;
+
+total += subtotal;
+
+html += `
+
+<div style="
+background:white;
+padding:16px;
+border-radius:20px;
+margin-bottom:12px;
+">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+">
+
+<div>
+
+<div style="
+font-weight:700;
+">
+${item.name}
+</div>
+
+<div style="
+font-size:.82rem;
+color:#6b7280;
+margin-top:5px;
+">
+${item.quantity} x $${item.price}
+</div>
+
+</div>
+
+<div style="
+font-weight:700;
+color:#10b981;
+">
+$${subtotal.toFixed(2)}
+</div>
+
+</div>
+
+<div style="
+display:flex;
+gap:10px;
+align-items:center;
+margin-top:15px;
+">
+
+<button
+class="qty-btn"
+onclick="decreaseQty(${index})"
+>
+-
+</button>
+
+<div class="qty-number">
+${item.quantity}
+</div>
+
+<button
+class="qty-btn"
+onclick="increaseQty(${index})"
+>
++
+</button>
+
+<button
+class="remove-btn"
+onclick="removeCartItem(${index})"
+>
+Eliminar
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+html += `
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:15px;
+padding-top:15px;
+border-top:2px dashed #d1d5db;
+">
+
+<div style="
+font-size:1rem;
+font-weight:700;
+">
+TOTAL
+</div>
+
+<div style="
+font-size:1.4rem;
+font-weight:700;
+color:#10b981;
+">
+$${total.toFixed(2)}
+</div>
+
+</div>
+
+</div>
+`;
+
+preview.innerHTML = html;
+
+}
+
+function increaseQty(index){
+
+const item = cart[index];
+
+const stock =
+inventory[item.index].stock;
+
+if(item.quantity >= stock){
+
+alert('Stock insuficiente');
+
+return;
+
+}
+
+item.quantity++;
+
+renderCartPreview();
+
+}
+
+function decreaseQty(index){
+
+const item = cart[index];
+
+item.quantity--;
+
+if(item.quantity <= 0){
+
+cart.splice(index,1);
+
+}
+
+renderCartPreview();
+
+}
+
+function removeCartItem(index){
+
+cart.splice(index,1);
+
+renderCartPreview();
+
+renderCartTicket();
+
+}
+
+function openTicket(){
+
+if(cart.length <= 0){
+
+alert('No hay productos');
+
+return;
+
+}
+
+renderCartTicket();
+
+document.getElementById('ticket-modal').style.display='flex';
+
+}
+
+function renderCartTicket(){
+
+const container =
+document.getElementById('ticket-products');
+
+container.innerHTML='';
+
+cart.forEach((item,index)=>{
+
+container.innerHTML += `
+
+<div class="ticket-item">
+
+<div class="ticket-top">
+
+<div>
+
+<div class="ticket-name">
+${item.name}
+</div>
+
+<div class="ticket-price">
+$${item.price} c/u
+</div>
+
+</div>
+
+<div style="
+font-weight:700;
+color:#10b981;
+">
+$${(item.price * item.quantity).toFixed(2)}
+</div>
+
+</div>
+
+<div class="ticket-actions">
+
+<button
+class="qty-btn"
+onclick="decreaseQtyModal(${index})"
+>
+-
+</button>
+
+<div class="qty-number">
+${item.quantity}
+</div>
+
+<button
+class="qty-btn"
+onclick="increaseQtyModal(${index})"
+>
++
+</button>
+
+<button
+class="remove-btn"
+onclick="removeCartItem(${index})"
+>
+Eliminar
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+calculateChange();
+
+}
+
+function increaseQtyModal(index){
+
+const item = cart[index];
+
+const stock =
+inventory[item.index].stock;
+
+if(item.quantity >= stock){
+
+alert('Stock insuficiente');
+
+return;
+
+}
+
+item.quantity++;
+
+renderCartPreview();
+
+renderCartTicket();
+
+}
+
+function decreaseQtyModal(index){
+
+cart[index].quantity--;
+
+if(cart[index].quantity <= 0){
+
+cart.splice(index,1);
+
+}
+
+renderCartPreview();
+
+renderCartTicket();
+
+}
+
+function closeTicketModal(){
+
+document.getElementById('ticket-modal').style.display='none';
+
+}
+
+function getTotal(){
+
+let total = 0;
+
+cart.forEach(item=>{
+
+total += item.price * item.quantity;
+
+});
+
+return total;
+
+}
+
+function calculateChange(){
+
+const payment =
+parseFloat(document.getElementById('ticket-payment').value) || 0;
+
+const total =
+getTotal();
+
+const change =
+payment - total;
+
+document.getElementById('ticket-total').innerText =
+`$${total.toFixed(2)}`;
+
+document.getElementById('ticket-change').innerText =
+`$${change >= 0 ? change.toFixed(2) : 0}`;
+
+}
+
+function confirmSale(){
+
+if(cart.length <= 0){
+
+alert('No hay productos');
+
+return;
+
+}
+
+const payment =
+parseFloat(document.getElementById('ticket-payment').value);
+
+const total =
+getTotal();
+
+if(!payment){
+
+alert('Ingresa el pago');
+
+return;
+
+}
+
+if(payment < total){
+
+alert('Pago insuficiente');
+
+return;
+
+}
+
+cart.forEach(item=>{
+
+inventory[item.index].stock -= item.quantity;
+
+});
+
+sales.push({
+
+id:Date.now(),
+
+products:[...cart],
+
+amount:total,
+
+payment:payment,
+
+change:payment-total,
+
+date:new Date().toLocaleString()
+
+});
+
+cart = [];
+
+closeTicketModal();
+
+render();
+
+alert('Venta realizada');
+
+}
+
+function sendTicketWhatsApp(){
+
+const number =
+document.getElementById('ticket-whatsapp').value.trim();
+
+if(!number){
+
+alert('Ingresa número');
+
+return;
+
+}
+
+const payment =
+parseFloat(document.getElementById('ticket-payment').value) || 0;
+
+const total =
+getTotal();
+
+const change =
+payment-total;
+
+let message =
+`🧾 *TICKET DE COMPRA*\n\n🏪 ${businessName}\n\n━━━━━━━━━━━━━━\n\n`;
+
+cart.forEach(item=>{
+
+message +=
+`🛍️ ${item.name}\n`;
+
+message +=
+`📦 ${item.quantity} x $${item.price}\n`;
+
+message +=
+`💵 $${item.price * item.quantity}\n\n`;
+
+});
+
+message +=
+`━━━━━━━━━━━━━━\n`;
+
+message +=
+`💰 TOTAL: $${total.toFixed(2)}\n`;
+
+message +=
+`💵 PAGO: $${payment}\n`;
+
+message +=
+`🪙 CAMBIO: $${change.toFixed(2)}\n\n`;
+
+message +=
+`📅 ${new Date().toLocaleString()}\n\n`;
+
+message +=
+`✨ Gracias por tu compra`;
+
+window.open(
+`https://wa.me/${number}?text=${encodeURIComponent(message)}`,
+'_blank'
+);
+
+}
+
+function updateStock(index, value){
+
+inventory[index].stock =
+parseInt(value);
+
+render();
+
+}
+
+function deleteProduct(index){
+
+if(confirm('¿Eliminar producto?')){
+
+inventory.splice(index,1);
+
+render();
+
+}
+
+}
+
+function deleteSale(index){
+
+if(confirm('¿Eliminar venta?')){
+
+sales.splice(index,1);
+
+render();
+
+}
+
+}
+
+function shareWhatsApp(){
+
+const number =
+document.getElementById('whatsapp-number').value.trim();
+
+if(!number){
+
+alert('Ingresa número');
+
+return;
+
+}
+
+let message =
+`✨ *${businessName}* ✨\n\n`;
+
+inventory.forEach(item=>{
+
+message +=
+`🛍️ ${item.name}\n`;
+
+message +=
+`💲 $${item.price}\n`;
+
+message +=
+`📦 Stock: ${item.stock}\n\n`;
+
+});
+
+window.open(
+`https://wa.me/${number}?text=${encodeURIComponent(message)}`,
+'_blank'
+);
+
+}
+
+function render(){
+
+localStorage.setItem(
+'silver_inventory',
+JSON.stringify(inventory)
+);
+
+localStorage.setItem(
+'silver_sales',
+JSON.stringify(sales)
+);
+
+document.getElementById('store-name').innerText =
+businessName;
+
+document.title = businessName;
+
+const catalog =
+document.getElementById('catalog');
+
+catalog.innerHTML='';
+
+inventory.forEach((item,index)=>{
+
+let badge='';
+
+if(item.stock <= 0){
+
+badge =
+`<span class="stock-badge stock-out">SIN STOCK</span>`;
+
+}else if(item.stock <= 3){
+
+badge =
+`<span class="stock-badge stock-low">STOCK BAJO</span>`;
+
+}else{
+
+badge =
+`<span class="stock-badge stock-ok">DISPONIBLE</span>`;
+
+}
+
+catalog.innerHTML += `
+
+<div class="product">
+
+<div>
+
+<div class="product-name">
+${item.name}
+</div>
+
+<div class="product-meta">
+$${item.price} • ${item.stock} piezas
+</div>
+
+${badge}
+
+</div>
+
+<button
+class="btn-sale"
+onclick="addToCart(${index})"
+${item.stock <= 0 ? 'disabled' : ''}
+>
+AGREGAR
+</button>
+
+</div>
+
+`;
+
+});
+
+const adminList =
+document.getElementById('admin-list');
+
+adminList.innerHTML='';
+
+inventory.forEach((item,index)=>{
+
+adminList.innerHTML += `
+
+<div style="
+padding:15px 0;
+border-bottom:1px solid #f1f5f9;
+">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+">
+
+<div>
+
+<div style="font-weight:700;">
+${item.name}
+</div>
+
+<div style="
+font-size:.8rem;
+color:#6b7280;
+margin-top:4px;
+">
+$${item.price}
+</div>
+
+</div>
+
+<input
+type="number"
+value="${item.stock}"
+style="
+width:80px;
+text-align:center;
+"
+oninput="updateStock(${index}, this.value)"
+>
+
+</div>
+
+<button
+class="btn-delete"
+onclick="deleteProduct(${index})"
+>
+Eliminar Producto
+</button>
+
+</div>
+
+`;
+
+});
+
+const salesList =
+document.getElementById('sales-list');
+
+salesList.innerHTML='';
+
+sales.slice().reverse().forEach((sale,index)=>{
+
+let productsHTML='';
+
+sale.products.forEach(product=>{
+
+productsHTML += `
+
+<div style="
+background:white;
+padding:12px;
+border-radius:14px;
+margin-bottom:8px;
+">
+
+<div style="font-weight:700;">
+${product.name}
+</div>
+
+<div style="
+font-size:.8rem;
+color:#6b7280;
+margin-top:4px;
+">
+${product.quantity} x $${product.price}
+</div>
+
+</div>
+
+`;
+
+});
+
+salesList.innerHTML += `
+
+<div class="sale-card">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:14px;
+">
+
+<div style="
+font-size:.78rem;
+color:#6b7280;
+">
+${sale.date}
+</div>
+
+<div style="
+background:#ecfdf5;
+color:#10b981;
+padding:8px 12px;
+border-radius:999px;
+font-weight:700;
+font-size:.82rem;
+">
+$${sale.amount}
+</div>
+
+</div>
+
+${productsHTML}
+
+<button
+class="btn-delete"
+onclick="deleteSale(${sales.length - 1 - index})"
+>
+Eliminar Venta
+</button>
+
+</div>
+
+`;
+
+});
+
+const income =
+sales.reduce((a,b)=>a+b.amount,0);
+
+const lowStock =
+inventory.filter(item=>item.stock <= 3 && item.stock >0).length;
+
+document.getElementById('stat-income').innerText =
+`$${income.toLocaleString()}`;
+
+document.getElementById('stat-sales').innerText =
+sales.length;
+
+document.getElementById('total-income').innerText =
+`$${income.toLocaleString()}`;
+
+document.getElementById('total-products').innerText =
+inventory.length;
+
+document.getElementById('low-stock').innerText =
+lowStock >0
+? `⚠ ${lowStock} STOCK BAJO`
+: `Inventario estable`;
+
+renderCartPreview();
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
